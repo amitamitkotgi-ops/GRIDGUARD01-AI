@@ -1,0 +1,50 @@
+{
+  "version": "if-ewma-1",
+  "sklearn": "1.9.1",
+  "source": "simulator",
+  "sha256": "e75bc005fe67cfcb9da7f3bcedba268da14a0656622dbd9a0bdc3740890c343c",
+  "rows": 7200,
+  "split": 3600,
+  "features": [
+    "voltage_v",
+    "current_a",
+    "power_w",
+    "temperature_c",
+    "energy_wh",
+    "power_factor",
+    "temp_per_watt"
+  ],
+  "train_normal": 3600,
+  "excluded": 0,
+  "matrix": [
+    [
+      3184,
+      56
+    ],
+    [
+      0,
+      360
+    ]
+  ],
+  "precision": 0.8653846153846154,
+  "recall": 1.0,
+  "f1": 0.9278350515463918,
+  "fpr": 0.01728395061728395,
+  "fnr": 0.0,
+  "hours": 5,
+  "ewma": {
+    "mae": 2.1951212925394343,
+    "rmse": 2.402841297362955,
+    "mape": 10.617022672259122
+  },
+  "mean": {
+    "mae": 2.4338048294610672,
+    "rmse": 2.6014518080497497,
+    "mape": 11.799175087341728
+  },
+  "last": {
+    "mae": 1.5535378520073315,
+    "rmse": 1.6884946763854798,
+    "mape": 7.577741541045333
+  }
+}

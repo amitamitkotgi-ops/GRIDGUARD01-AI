@@ -1,0 +1,45 @@
+# ==============================================================================
+# config/thresholds.yaml
+# ==============================================================================
+# WHAT:  Human-readable threshold configuration for the alert engine.
+# WHY:   Keeps alert rules out of Python source code so they can be tuned
+#        without editing code.  A non-engineer can read and update this file.
+# HOW:   backend/services/alert_engine.py loads this file at startup.
+# ==============================================================================
+
+# ── Temperature (°C) ──────────────────────────────────────────────────────────
+temperature:
+  warning: 65.0      # Raise a WARNING alert above this value
+  critical: 80.0     # Raise a CRITICAL alert above this value
+
+# ── Current (A) ───────────────────────────────────────────────────────────────
+current:
+  warning: 3.5       # Moderate over-current
+  critical: 5.0      # Severe over-current
+
+# ── Voltage (V) ───────────────────────────────────────────────────────────────
+# Alert when voltage drops below these values (under-voltage).
+voltage:
+  warning_low: 10.5  # Voltage sagging — investigate
+  critical_low: 9.0  # Severe voltage drop
+
+# ── Power (W) ─────────────────────────────────────────────────────────────────
+power:
+  warning: 40.0      # Elevated power consumption
+  critical: 55.0     # Spike / overload
+
+# ── Equipment health score (0–100) ───────────────────────────────────────────
+# Alert when the calculated health score falls below these thresholds.
+health:
+  warning: 60        # Degraded health — monitor closely
+  critical: 40       # Poor health — maintenance recommended
+
+# ── Anomaly detection ─────────────────────────────────────────────────────────
+# Anomaly scores returned by Isolation Forest are negative; more negative = more anomalous.
+# Thresholds calibrated for a model trained on NORMAL-only synthetic data.
+# NORMAL scores cluster around -0.39 to -0.65.
+# Abnormal scenario scores cluster around -0.63 to -0.73.
+# Retune these thresholds after training on real hardware data.
+anomaly:
+  warning_score: -0.63   # Below this → WARNING (overlaps high end of abnormal)
+  critical_score: -0.70  # Below this → CRITICAL (clearly abnormal)

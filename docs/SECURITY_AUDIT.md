@@ -1,0 +1,6 @@
+# Access boundary
+Both API prefixes require an operator key except health and device ingestion. Device key permits only POST telemetry with explicit hardware source. Operators can submit simulator data. Authentication establishes provenance by key possession only. A compromised device can misreport identifiers or measurements. Public health, OpenAPI and static assets remain visible.
+
+Browser login exchanges the operator key for a one-hour in-memory HttpOnly SameSite Strict cookie with Secure in production. Use a dedicated host, close shared sessions by clearing cookies and restart to revoke all sessions. WebSocket handshakes enforce operator access and origin. Existing connections recheck on each receive loop (heartbeat interval grace). Direct keys are long-lived and require manual rotation. See [OWASP session guidance](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html).
+
+Before exposure enforce TLS, login throttling, request size limits, private network access, trusted model files, restricted logs and separate device identity provisioning. Review dashboard HTML interpolation and third-party scripts. No penetration test, external TLS or proxy verification. Tests cover wrong/missing keys, role denial, expired session rejection, WS, null CORS and error redaction.

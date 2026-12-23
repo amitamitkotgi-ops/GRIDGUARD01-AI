@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equipment — GridGuard AI</title>
+  <script>(function(){var t=localStorage.getItem('gridguard_theme');if(!t)t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body>
+<div id="stale-bar" class="stale-indicator" role="alert" aria-live="polite">
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm.75 3.5v4l2.5 1.5-.75 1.25L7.5 9.25V4.5h1.25z"/></svg>
+  Data may be stale — last update more than 20 seconds ago.
+</div>
+<div class="app-shell">
+  <header class="app-header" role="banner">
+    <div class="header-brand">
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="app-sidebar">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect y="3" width="18" height="2" rx="1"/><rect y="8" width="18" height="2" rx="1"/><rect y="13" width="18" height="2" rx="1"/></svg>
+      </button>
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-wordmark">GRIDGUARD AI</span>
+        <span class="brand-tagline">Predict. Detect. Protect.</span>
+      </div>
+    </div>
+    <div class="header-status-row">
+      <span id="header-source" class="badge badge-offline">UNKNOWN</span>
+      <span id="header-conn-status" class="header-status-item disconnected" aria-live="polite">○ OFFLINE</span>
+      <span id="header-last-update" class="header-last-update" aria-live="polite">No data yet</span>
+      <button id="theme-toggle" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle theme">
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="app-body">
+    <nav id="app-sidebar" class="app-sidebar" aria-label="Main navigation">
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Monitor</div>
+        <a href="../index.html" class="nav-link"><svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M3 4a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm0 8a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1v-4zm8-8a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V4zm0 8a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/></svg>Dashboard</a>
+        <a href="equipment.html" class="nav-link active" aria-current="page"><svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M13 7H7v6h6V7z"/><path fill-rule="evenodd" d="M7 2a1 1 0 012 0v1h2V2a1 1 0 112 0v1h2a2 2 0 012 2v2h1a1 1 0 110 2h-1v2h1a1 1 0 110 2h-1v2a2 2 0 01-2 2h-2v1a1 1 0 11-2 0v-1H9v1a1 1 0 11-2 0v-1H5a2 2 0 01-2-2v-2H2a1 1 0 110-2h1V9H2a1 1 0 110-2h1V5a2 2 0 012-2h2V2zM5 5h10v10H5V5z" clip-rule="evenodd"/></svg>Equipment</a>
+        <a href="alerts.html" class="nav-link"><svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>Alerts</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">Analytics</div>
+        <a href="analytics.html" class="nav-link"><svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>Analytics</a>
+        <a href="maintenance.html" class="nav-link"><svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>Maintenance</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-section-label">System</div>
+        <a href="settings.html" class="nav-link"><svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>Settings</a>
+      </div>
+      <div class="sidebar-footer"><div>GridGuard AI</div><div class="text-muted mt-1">v0.1.0-prototype</div></div>
+    </nav>
+    <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+    <main class="app-main">
+      <div class="page">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">Equipment Registry</h1>
+            <p class="page-subtitle">Monitored DC electrical equipment, specifications, and administrative status</p>
+          </div>
+          <div class="page-actions">
+            <button class="btn btn-primary btn-sm" id="btn-toggle-register">+ Register Equipment</button>
+          </div>
+        </div>
+
+        <div id="equipment-feedback" style="display:none;margin-bottom:var(--space-4)"></div>
+
+        <div id="equipment-form-card" class="card" style="display:none;margin-bottom:var(--space-4)">
+          <div class="card-header">
+            <span class="card-title" id="equipment-form-title">Register New DC Equipment</span>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-form">Cancel</button>
+          </div>
+          <form id="equipment-form" style="padding:var(--space-4)">
+            <input type="hidden" id="eq-form-mode" value="create">
+            <div class="grid-3" style="gap:var(--space-3)">
+              <label class="text-sm">Equipment ID *
+                <input type="text" id="eq-input-id" required placeholder="e.g. MOTOR_002" style="width:100%;margin-top:4px;padding:6px 8px">
+              </label>
+              <label class="text-sm">Name *
+                <input type="text" id="eq-input-name" required placeholder="e.g. DC Cooling Pump" style="width:100%;margin-top:4px;padding:6px 8px">
+              </label>
+              <label class="text-sm">Equipment Type *
+                <input type="text" id="eq-input-type" required value="DC_MOTOR" style="width:100%;margin-top:4px;padding:6px 8px">
+              </label>
+              <label class="text-sm">Device ID (ESP32)
+                <input type="text" id="eq-input-device" placeholder="e.g. ESP32_002" style="width:100%;margin-top:4px;padding:6px 8px">
+              </label>
+              <label class="text-sm">Administrative Status *
+                <select id="eq-input-status" style="width:100%;margin-top:4px;padding:6px 8px">
+                  <option value="ACTIVE">ACTIVE</option>
+                  <option value="INACTIVE">INACTIVE</option>
+                  <option value="MAINTENANCE">MAINTENANCE</option>
+                </select>
+              </label>
+              <label class="text-sm">Location
+                <input type="text" id="eq-input-location" placeholder="e.g. Bay 2" style="width:100%;margin-top:4px;padding:6px 8px">
+              </label>
+              <label class="text-sm">Rated Voltage (V DC) *
+                <input type="number" step="0.1" min="0.1" id="eq-input-rated-v" required value="12.0" style="width:100%;margin-top:4px;padding:6px 8px">
+              </label>
+              <label class="text-sm">Rated Current (A DC)
+                <input type="number" step="0.1" min="0" id="eq-input-rated-a" placeholder="Optional" style="width:100%;margin-top:4px;padding:6px 8px">
+              </label>
+              <label class="text-sm">Rated Power (W DC)
+                <input type="number" step="0.1" min="0" id="eq-input-rated-w" placeholder="Optional" style="width:100%;margin-top:4px;padding:6px 8px">
+              </label>
+              <label class="text-sm">Min Voltage Limit (V)
+                <input type="number" step="0.1" min="0" id="eq-input-min-v" placeholder="Optional" style="width:100%;margin-top:4px;padding:6px 8px">
+              </label>
+              <label class="text-sm">Max Voltage Limit (V)
+                <input type="number" step="0.1" min="0" id="eq-input-max-v" placeholder="Optional" style="width:100%;margin-top:4px;padding:6px 8px">
+              </label>
+              <label class="text-sm">Max Temperature (°C)
+                <input type="number" step="0.1" id="eq-input-max-t" placeholder="Optional" style="width:100%;margin-top:4px;padding:6px 8px">
+              </label>
+            </div>
+            <div style="margin-top:var(--space-4);display:flex;gap:var(--space-2);justify-content:flex-end">
+              <button type="submit" class="btn btn-primary btn-sm" id="btn-submit-equipment">Save Equipment</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" style="margin-bottom:var(--space-4)">
+          <div class="card-header">
+            <h2 class="card-title">Equipment Overview</h2>
+            <span class="text-xs text-muted" id="equipment-table-count"></span>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table" aria-label="Equipment overview table">
+              <thead>
+                <tr>
+                  <th>Equipment ID</th>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>Device ID</th>
+                  <th>Admin Status</th>
+                  <th>Source</th>
+                  <th class="col-number">Voltage (V)</th>
+                  <th class="col-number">Current (A)</th>
+                  <th class="col-number">Power (W)</th>
+                  <th class="col-number">Temp (°C)</th>
+                  <th>Last Comm</th>
+                </tr>
+              </thead>
+              <tbody id="equipment-table-body">
+                <tr><td colspan="11" class="text-center text-muted" style="padding:var(--space-4)">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="equipment-container">
+          <div class="state-loading"><div class="spinner"></div><span>Loading equipment…</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script>
+  window.GRIDGUARD_CONFIG = {
+    backendUrl: localStorage.getItem('gridguard_backend_url') || 'http://localhost:8000',
+    equipmentId: 'MOTOR_001',
+  };
+</script>
+<script src="../js/theme.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/websocket.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/equipment.js"></script>
+</body>
+</html>
